@@ -16,9 +16,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
-public class CardRepository {
+public class CardRepository extends ModelRepository {
 
-    //   Display Credit Card Type to Users
+    //   Display Credit Card Type to Users Using Inheritance
     public static void newCreditCard(int userId, String cardName) throws SQLException {
         var query = "INSERT INTO cards (account_number, credit_limit, apr, refresh_date, card_name, balance, user_id ) VALUES (?, ?,?,?,?,?,?)";
         try (var con = DB.getConnection();
@@ -95,8 +95,10 @@ public class CardRepository {
     }
 
     //this will update the Card ids balance to a definable amount
-    public static void hardUpdateBalance(float balance, int id) throws SQLException {
+    //Using Inheritance
+    public static void hardUpdateBalance(float balance, int id) throws SQLException{
         var query = "UPDATE cards SET balance = ROUND(?,2) WHERE id = ?";
+
 
         try (var con = DB.getConnection();
              var stmt = con.prepareStatement(query);) {
@@ -109,7 +111,7 @@ public class CardRepository {
 
     }
 
-    ;
+
 
 
     public static Float viewAPR(int id) throws SQLException {
